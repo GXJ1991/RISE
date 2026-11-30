@@ -778,38 +778,45 @@ const SITE_DATA = {
     }
   ],
   "ghWeekly": {
-    "issue": "01",
-    "date": "11月22日 · GitHub 周趋势",
+    "issue": "02",
+    "date": "11月30日 · GitHub 周趋势",
     "cats": [
       "全部",
       "AI Agent",
-      "设计工具",
       "开发工具"
     ],
     "items": [
       {
-        "hook": "AI 列的计划，终于能挑刺了",
-        "name": "Plannotator",
+        "hook": "给 AI 的反馈，一键说清",
+        "name": "plannotator",
         "cat": "AI Agent",
-        "desc": "给 Agent 的实施计划加批注。AI 拆解完任务后，可以可视化查看计划，标出「这步先别做」「这里补个检查」，再把意见传回去。",
-        "start": "先拿一份简单的测试计划读项目说明，确认它支持的客户端和安装方式，再试着标注一处需要修改的步骤。",
+        "desc": "一个让你与智能体保持同步的工作台：可对代码做规划、标注、评审，并把所有反馈一键回传给智能体。",
+        "start": "先看仓库里的工作台界面说明，用自己的仓库试一次代码标注与评审，再把反馈一键发给常用的编码智能体。",
         "url": "https://github.com/backnotprop/plannotator"
       },
       {
-        "hook": "设计需求说不清？让 Agent 按步骤来",
-        "name": "Stitch Skills",
-        "cat": "设计工具",
-        "desc": "围绕 Google Stitch 的设计工作流提供 Skill。做界面时不用把设计说明、页面结构和实现要求反复交给 Agent。",
-        "start": "从一个简单页面需求开始，先读各 Skill 的用途和依赖，再选与当前任务相关的一项。生成结果仍要检查信息层级、移动端显示和内容准确性。",
+        "hook": "给编码智能体配一套技能库",
+        "name": "stitch-skills",
+        "cat": "AI Agent",
+        "desc": "面向 Stitch MCP 服务器的一套 Agent Skills 库，每个技能遵循 Agent Skills 开放标准，可兼容多种主流编码智能体。",
+        "start": "先浏览技能清单，挑一个与当前项目最相关的技能，按仓库说明接入你使用的 MCP 客户端并跑通一次。",
         "url": "https://github.com/google-labs-code/stitch-skills"
       },
       {
-        "hook": "让 AI 帮你看控制台报错",
-        "name": "Chrome DevTools MCP",
+        "hook": "别让 AI 写过时的前端代码",
+        "name": "modern-web-guidance-src",
         "cat": "开发工具",
-        "desc": "让支持 MCP 的客户端调用 Chrome 开发者工具能力。调网页时控制台报错、网络请求和实际显示可以一起看，不用在窗口之间来回切。",
-        "start": "从自己的测试页面开始，例如检查页面标题、看一处布局问题或获取调试信息。按官方文档核对安装要求，并清楚限定可访问的浏览器会话和页面。",
-        "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp"
+        "desc": "该资料源用来让编码智能体持续跟上最新 Web 最佳实践，减少它写出过时前端写法的情况。",
+        "start": "先查看仓库中的指南条目组织方式，再把相关内容接入你所用的编码智能体的规则或上下文配置中。",
+        "url": "https://github.com/GoogleChrome/modern-web-guidance-src"
+      },
+      {
+        "hook": "你的个人智能体，替你跑网站",
+        "name": "nod",
+        "cat": "AI Agent",
+        "desc": "n8n 开源的本地个人智能体，自带一台电脑，能在真实网站上催发票、准备通话、取消试用，动手前会先询问你。",
+        "start": "先读仓库的安装与运行说明，在本机用自选模型跑起来，从取消某个试用订阅这类小事开始试。",
+        "url": "https://github.com/n8n-io/nod"
       }
     ]
   },
