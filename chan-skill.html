@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>缠论结构画线 · WorkBuddy 技能</title>
+<meta name="description" content="输入股票代码，自动画合并K线、顶底分型、笔、线段、中枢，输出结构标注图或判断型文字复盘。">
+<meta property="og:title" content="缠论结构画线 · 输代码就出结构图">
+<meta property="og:description" content="自动划分分型、笔、线段、中枢，出标注图或判断型文字复盘（三个事实＋三条分支＋一句实话）。不预测点位、不给买卖指令。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://gxj1991.github.io/RISE/chan-skill.html">
+<meta property="og:site_name" content="RISE复盘">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0 0 48px;
+    background: #eef0f4;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+    color: #1a1a1a;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 16px; }
+  .card {
+    background: #fff; border-radius: 16px; padding: 26px 22px;
+    margin: 20px 0; box-shadow: 0 4px 24px rgba(20,26,40,.07);
+  }
+  .eyebrow {
+    display: inline-block; font-size: 12px; letter-spacing: .5px;
+    color: #e94545; background: rgba(233,69,69,.08);
+    padding: 4px 10px; border-radius: 20px; margin-bottom: 14px;
+  }
+  h1 { font-size: 26px; line-height: 1.35; margin: 0 0 12px; letter-spacing: -.3px; }
+  h1 small { display: block; font-size: 14px; font-weight: 400; color: #8a8f9a; margin-top: 8px; letter-spacing: 0; }
+  h2 {
+    font-size: 18px; margin: 0 0 14px; padding-bottom: 10px;
+    border-bottom: 2px solid #f0f1f5;
+  }
+  h2 .num { color: #e94545; font-size: 14px; margin-right: 8px; font-weight: 700; }
+  p { font-size: 15px; line-height: 1.85; color: #444a56; margin: 0 0 12px; }
+  p:last-child { margin-bottom: 0; }
+  strong { color: #1a1a1a; }
+  .lead { font-size: 16px; color: #333; line-height: 1.8; }
+
+  ul.feat { list-style: none; padding: 0; margin: 0; }
+  ul.feat li {
+    position: relative; padding: 0 0 0 26px; margin-bottom: 14px;
+    font-size: 15px; line-height: 1.75; color: #444a56;
+  }
+  ul.feat li:last-child { margin-bottom: 0; }
+  ul.feat li::before {
+    content: ""; position: absolute; left: 6px; top: 10px;
+    width: 7px; height: 7px; border-radius: 50%; background: #e94545;
+  }
+  ul.feat li b { color: #1a1a1a; }
+
+  ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: st; }
+  ol.steps li {
+    counter-increment: st; position: relative;
+    padding: 14px 0 14px 44px; border-bottom: 1px dashed #eceef3;
+    font-size: 15px; line-height: 1.7; color: #444a56;
+  }
+  ol.steps li:last-child { border-bottom: 0; }
+  ol.steps li::before {
+    content: counter(st); position: absolute; left: 0; top: 13px;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: #1a1d24; color: #fff; font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  ol.steps code {
+    background: #f4f5f9; padding: 2px 7px; border-radius: 5px;
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px;
+    color: #d33; border: 1px solid #e8e9ef;
+  }
+
+  .shot { margin: 4px 0 10px; }
+  .shot img { width: 100%; border-radius: 12px; border: 1px solid #eceef3; display: block; }
+  .cap { font-size: 12.5px; color: #9aa0ab; line-height: 1.7; margin: 8px 0 0; }
+
+  .note {
+    background: #f8f9fc; border-left: 4px solid #e94545;
+    border-radius: 10px; padding: 16px 18px; margin: 0;
+  }
+  .note p { font-size: 14px; margin: 0; }
+  .warn { background: #fff8f0; border-left-color: #f0a020; }
+  .warn p { color: #6b5730; font-size: 13.5px; }
+
+  .cta {
+    background: #1a1d24; color: #fff; border-radius: 16px;
+    padding: 26px 22px; margin: 20px 0 0; text-align: center;
+  }
+  .cta p { color: rgba(255,255,255,.72); font-size: 14px; margin: 0 0 14px; }
+  .cta .key {
+    display: inline-block; background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.18); border-radius: 10px;
+    padding: 12px 22px; font-size: 16px; font-weight: 700; letter-spacing: 1px;
+  }
+  .cta .key span { color: #ff8a8a; }
+  .foot { text-align: center; font-size: 12px; color: #9aa0ab; line-height: 1.9; margin-top: 22px; }
+  .foot a { color: #e94545; text-decoration: none; }
+  @media (max-width: 480px) {
+    h1 { font-size: 22px; }
+    .card { padding: 22px 18px; border-radius: 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="card">
+    <div class="eyebrow">WorkBuddy 技能 · 染子末</div>
+    <h1>缠论结构画线
+      <small>输一个股票代码，自动画出分型、笔、线段、中枢</small>
+    </h1>
+    <p class="lead">看缠论最卡人的一步，从来不是概念，是<b>把自己那只票的笔和中枢画对</b>。合并K线算错一根，分型就歪，中枢就偏，后面所有判断全跟着错。</p>
+    <p>这个技能把这一步交给程序：你把代码丢进去，它按原文口径先做包含处理、再出分型、连笔、切线段、找中枢，最后给你一张标注图，或者一段人话复盘。</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">01</span>它能干什么</h2>
+    <ul class="feat">
+      <li><b>结构标注图</b>：K线 + 顶底分型标记 + 笔 + 线段 + 中枢区间，一张图看完整段结构，不用自己数K。</li>
+      <li><b>判断型文字复盘</b>：三个事实（现在在哪、边界多少、结构有没有坏）＋ 三条分支预案 ＋ 一句实话，适合直接对着盘面做决定。</li>
+      <li><b>结构清单</b>：只要数据不要废话，笔端点、中枢 ZD/ZG、线段划分，一次列全。</li>
+      <li><b>不装通达信也能用</b>：本地有通达信就读本地数据，没有就自动联网取行情。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">02</span>实际跑出来的样子</h2>
+    <div class="shot">
+      <img src="images/chart-chan.png" alt="上证指数缠论结构标注图：K线、中枢红框、顶底分型、MACD">
+    </div>
+    <p class="cap">上证指数日线近 120 个交易日的结构标注：红色矩形为识别出的中枢区间，▼/▲ 为顶底分型，下方为 MACD 副图。这是本号每日复盘里那张图，同一套东西。</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">03</span>怎么装、怎么用</h2>
+    <ol class="steps">
+      <li>打开 WorkBuddy，在技能里搜索或安装 <strong>缠论结构画线</strong>。</li>
+      <li>直接说一句人话，比如 <code>画一下 600519</code>、<code>看看这票走到哪一段了</code>、<code>中枢在哪</code>。</li>
+      <li>要图就说「出图」，要文字就说「给我判断型复盘」，也可以两个都要。</li>
+    </ol>
+    <p class="cap">不需要写代码、不需要配环境，也不需要自己去数 K 线。</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">04</span>先说清边界</h2>
+    <div class="note">
+      <p>这个技能只做<b>结构划分</b>，不做行情预测：不给点位目标、不给买卖指令、不承诺任何收益。所有边界（中枢上下沿、笔端点）都是从数据算出来的客观位置，怎么用是你自己的判断。</p>
+    </div>
+    <div class="note warn" style="margin-top:12px">
+      <p>结构识别基于可执行口径的规则，与严格缠论原文推导可能存在差异；未确认的结构只标候选，不当作定论。它是个省事的工具，不是标准答案。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">05</span>想要更细的</h2>
+    <p>还有一个进阶版 <strong>缠论A股实战分析专家</strong>：双口径并行（原文口径做研究、可执行口径做实盘）＋ 第三轨人工复核清单，覆盖线段特征序列、三类买卖点状态机、多级别区间套，输出 15 节结构研究报告，并且强制防未来函数——每个结构都区分「发生时间」和「确认时间」。</p>
+    <p style="font-size:13.5px;color:#8a8f9a">适合想把一只票彻底拆透、而不是只要一张图的时候用。</p>
+  </div>
+
+  <div class="cta">
+    <p>在本号回复口令，自动回你技能包和用法</p>
+    <div class="key">缠论</div>
+  </div>
+
+  <p class="foot">
+    缠论结构画线 v1.3.1 · 作者 染子末<br>
+    <a href="https://gxj1991.github.io/RISE/">← 回每日复盘首页</a><br>
+    本页为工具说明，不构成任何投资建议。
+  </p>
+
+</div>
+</body>
+</html>
