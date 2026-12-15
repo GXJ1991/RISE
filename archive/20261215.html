@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>指数绿了，56个涨停里半数没封住｜12.15复盘</title>
+<meta property="og:title" content="指数绿了，56个涨停里半数没封住｜12.15复盘" />
+<meta property="og:description" content="上证微跌0.14%，深成指和创业板小涨，但两市3260家下跌、成交1.36万亿。电机、燃气、自动化设备走强，旅游酒店、保险、白酒领跌。涨停56只跌停55只，情绪挺拧巴。" />
+<meta property="og:image" content="https://gxj1991.github.io/RISE/images/chart-index.png" />
+<meta property="og:url" content="https://gxj1991.github.io/RISE/" />
+<meta property="og:type" content="article" />
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 0; background: #fafbfc; color: #1a1a1a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; line-height: 1.6; }
+  .container { max-width: 900px; margin: 0 auto; padding: 24px 16px; }
+  header { text-align: center; padding: 24px 0; border-bottom: 2px solid #e8e8ec; margin-bottom: 24px; }
+  header h1 { margin: 0; font-size: 26px; letter-spacing: -0.5px; }
+  header .date { color: #888888; font-size: 14px; margin-top: 6px; }
+  .datatime { display:inline-block; margin-top:8px; padding:2px 10px; border-radius:4px; background:rgba(7,163,90,0.1); color:#07a35a; font-size:12px; }
+  .card { background: #ffffff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); padding: 20px; margin-bottom: 20px; }
+  h2 { font-size: 18px; margin: 0 0 14px 0; padding-bottom: 8px; border-bottom: 2px solid #e94545; display: inline-block; }
+  .tldr ul { margin: 0; padding-left: 20px; }
+  .tldr li { margin-bottom: 8px; color: #555555; }
+  .summary { color: #555555; font-size: 14px; margin-bottom: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 14px; }
+  th, td { padding: 10px 8px; border-bottom: 1px solid #e8e8ec; text-align: left; }
+  th { color: #888888; font-weight: 600; font-size: 12px; background: #fafbfc; }
+  .code { font-family: "SFMono-Regular", Consolas, monospace; color: #888888; font-size: 12px; }
+  .tag { display:inline-block; padding:2px 8px; border-radius:10px; font-size:12px; font-weight:600; white-space:nowrap; }
+  .tag-1 { background:rgba(233,69,69,0.12); color:#e94545; }
+  .tag-2 { background:rgba(245,166,35,0.16); color:#b9770b; }
+  .tag-3 { background:rgba(7,163,90,0.12); color:#07a35a; }
+  .chart { width: 100%; height: 360px; margin: 16px 0; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+  .analysis { color: #555555; font-size: 14px; line-height: 1.8; }
+  .analysis p { margin: 0 0 10px 0; }
+  .risk { background: rgba(233,69,69,0.06); border-left: 4px solid #e94545; padding: 12px 16px; border-radius: 0 8px 8px 0; color: #555555; font-size: 14px; }
+  footer { text-align: center; color: #888888; font-size: 12px; padding: 24px 0; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>A股每日复盘</h1>
+    <div class="date">2026年12月15日 星期二</div>
+    <div class="datatime">收盘数据（2026-12-15 15:30 收盘）</div>
+  </header>
+
+  <section class="card"><p class="analysis" style="font-size:14px;line-height:1.8">今天这盘面看得我有点拧巴。指数看着不疼不痒，上证就跌了0.14%，创业板还红着，可一翻涨跌家数，3260家绿油油。再看涨停榜，华昌达、华阳智能这些20cm封得挺猛，可跌停也有55只。说实话，这种盘最容易让人踏空又挨揍。</p></section>
+
+  <section class="card tldr">
+    <h2>核心结论</h2>
+    <ul><li>两市成交1.36万亿，量没缩但钱在挑地方，3260家下跌说明多数人今天没赚钱。</li>
+<li>涨停56只、跌停55只，涨跌停几乎对半，情绪卡在修复和退潮中间，谈不上舒服。</li>
+<li>电机、燃气、自动化设备领涨，旅游酒店、保险、白酒领跌，资金从消费往设备和周期挪。</li>
+<li>涨幅榜前排清一色20cm和15cm，小盘、次新、超跌反弹味道挺重，不是大票行情。</li>
+<li>公告里回购、增持、分红扎堆，但海南矿业重组被否、联泰环保资产出售也摆在那，别只看利好。</li></ul>
+  </section>
+
+  <section class="card">
+    <p style="font-size:14px;color:#e94545;font-weight:600;margin:0 0 10px 0;padding-left:10px;border-left:3px solid #e94545">指数没怎么跌，可账户怎么又绿了？</p>
+    <h2>大盘概况</h2>
+    <p class="summary">上涨2146家，下跌3260家，平盘176家。指数看着体面，个股其实是普跌格局，多数朋友今天账户大概率是绿的，赚钱效应一般。 两市成交13598.75亿，量能没明显缩。可这是普跌下的放量，说明分歧在加大，钱没走，但从大多数票里撤出来往少数方向挤。</p>
+    <table>
+      <thead><tr><th>指数</th><th>点位</th><th>涨跌幅</th><th>成交额（亿元）</th></tr></thead>
+      <tbody><tr><td>上证指数</td><td>3,627.56</td><td style="color:#07a35a;font-weight:600">-0.14%</td><td>6,495.06</td></tr>
+<tr><td>科创50</td><td>1,343.80</td><td style="color:#e94545;font-weight:600">+0.80%</td><td>822.76</td></tr>
+<tr><td>深证成指</td><td>10,771.87</td><td style="color:#e94545;font-weight:600">+0.21%</td><td>7,020.39</td></tr>
+<tr><td>创业板指</td><td>2,329.16</td><td style="color:#e94545;font-weight:600">+0.28%</td><td>3,101.06</td></tr></tbody>
+    </table>
+    <div id="chartIndex" class="chart"></div>
+  </section>
+
+  <section class="card">
+    <p style="font-size:14px;color:#e94545;font-weight:600;margin:0 0 10px 0;padding-left:10px;border-left:3px solid #e94545">一边电机燃气猛涨，一边旅游白酒趴着。</p>
+    <h2>板块资金异动分析</h2>
+    <div class="two-col">
+      <div>
+        <h3 style="font-size:15px;margin:0 0 10px 0;color:#1a1a1a">行业板块涨幅 TOP6</h3>
+        <table>
+          <thead><tr><th>#</th><th>板块</th><th>涨跌幅</th><th>领涨股</th><th>涨幅</th></tr></thead>
+          <tbody><tr><td>1</td><td>电机</td><td style="color:#e94545;font-weight:600">+3.42%</td><td>华阳智能 (301502)</td><td style="color:#e94545;font-weight:600">+20.01%</td></tr>
+<tr><td>2</td><td>燃气</td><td style="color:#e94545;font-weight:600">+2.59%</td><td>德龙汇能 (000593)</td><td style="color:#e94545;font-weight:600">+10.02%</td></tr>
+<tr><td>3</td><td>自动化设备</td><td style="color:#e94545;font-weight:600">+2.11%</td><td>华昌达 (300278)</td><td style="color:#e94545;font-weight:600">+20.06%</td></tr>
+<tr><td>4</td><td>电池</td><td style="color:#e94545;font-weight:600">+1.75%</td><td>尚水智能 (301513)</td><td style="color:#e94545;font-weight:600">+20.00%</td></tr>
+<tr><td>5</td><td>半导体</td><td style="color:#e94545;font-weight:600">+1.74%</td><td>台基股份 (300046)</td><td style="color:#e94545;font-weight:600">+10.84%</td></tr>
+<tr><td>6</td><td>汽车整车</td><td style="color:#e94545;font-weight:600">+1.32%</td><td>汉马科技 (600375)</td><td style="color:#e94545;font-weight:600">+10.11%</td></tr></tbody>
+        </table>
+      </div>
+      <div>
+        <h3 style="font-size:15px;margin:0 0 10px 0;color:#1a1a1a">行业板块跌幅 TOP6</h3>
+        <table>
+          <thead><tr><th>#</th><th>板块</th><th>涨跌幅</th><th>领跌股</th><th>跌幅</th></tr></thead>
+          <tbody><tr><td>1</td><td>旅游及酒店</td><td style="color:#07a35a;font-weight:600">-3.21%</td><td>峨眉山A</td><td style="color:#e94545;font-weight:600">+5.85%</td></tr>
+<tr><td>2</td><td>保险</td><td style="color:#07a35a;font-weight:600">-2.76%</td><td>新华保险 (601336)</td><td style="color:#07a35a;font-weight:600">-1.22%</td></tr>
+<tr><td>3</td><td>饮料制造</td><td style="color:#07a35a;font-weight:600">-2.59%</td><td>国旅联合 (600358)</td><td style="color:#e94545;font-weight:600">+0.83%</td></tr>
+<tr><td>4</td><td>影视院线</td><td style="color:#07a35a;font-weight:600">-2.46%</td><td>横店影视 (603103)</td><td style="color:#e94545;font-weight:600">+4.08%</td></tr>
+<tr><td>5</td><td>白酒</td><td style="color:#07a35a;font-weight:600">-2.30%</td><td>洋河股份 (002304)</td><td style="color:#e94545;font-weight:600">+0.12%</td></tr>
+<tr><td>6</td><td>养殖业</td><td style="color:#07a35a;font-weight:600">-2.25%</td><td>生物股份 (600201)</td><td style="color:#e94545;font-weight:600">+1.94%</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    <div id="chartSector" class="chart"></div>
+    <h3 style="font-size:15px;margin:20px 0 10px 0;color:#1a1a1a">概念板块涨幅 TOP6</h3>
+    <table>
+      <thead><tr><th>#</th><th>概念</th><th>涨跌幅</th><th>领涨股</th><th>涨幅</th></tr></thead>
+      <tbody><tr><td>1</td><td>注册制次新股</td><td style="color:#e94545;font-weight:600">+1.62%</td><td>尚水智能 (301513)</td><td style="color:#e94545;font-weight:600">+20.00%</td></tr>
+<tr><td>2</td><td>中芯国际概念</td><td style="color:#e94545;font-weight:600">+1.58%</td><td>精测电子 (300567)</td><td style="color:#e94545;font-weight:600">+15.18%</td></tr>
+<tr><td>3</td><td>国家大基金持股</td><td style="color:#e94545;font-weight:600">+1.56%</td><td>精测电子 (300567)</td><td style="color:#e94545;font-weight:600">+15.18%</td></tr>
+<tr><td>4</td><td>减速器</td><td style="color:#e94545;font-weight:600">+1.44%</td><td>精锻科技 (300258)</td><td style="color:#e94545;font-weight:600">+12.65%</td></tr>
+<tr><td>5</td><td>举牌</td><td style="color:#e94545;font-weight:600">+1.31%</td><td>德龙汇能 (000593)</td><td style="color:#e94545;font-weight:600">+10.02%</td></tr>
+<tr><td>6</td><td>光刻机</td><td style="color:#e94545;font-weight:600">+1.28%</td><td>捷众科技 (920690)</td><td style="color:#e94545;font-weight:600">+10.05%</td></tr></tbody>
+    </table>
+    <div id="chartStocks" class="chart"></div>
+    <p class="summary">资金今天明显在换方向。电机涨3.42%、燃气涨2.59%、自动化设备涨2.11%，电池和半导体也跟上了，华阳智能、华昌达、台基股份这些领涨票把人气往设备端带。另一边旅游及酒店跌3.21%、保险跌2.76%、饮料制造跌2.59%、白酒跌2.3%，消费和金融被抽血。概念上注册制次新股涨1.62%、中芯国际概念涨1.58%、国家大基金持股涨1.56%，资金偏爱有产业逻辑和次新弹性的方向，纯消费蓝筹暂时没人理。</p>
+  </section>
+
+  <section class="card">
+    <p style="font-size:14px;color:#e94545;font-weight:600;margin:0 0 10px 0;padding-left:10px;border-left:3px solid #e94545">涨停榜前排全是20cm，这波谁在点火？</p>
+    <h2>热门个股分析</h2>
+    <h3 style="font-size:15px;margin:0 0 10px 0;color:#1a1a1a">涨幅 TOP20</h3>
+    <table>
+      <thead><tr><th>#</th><th>名称</th><th>代码</th><th>涨跌幅</th><th>最新价</th><th>所属方向</th></tr></thead>
+      <tbody><tr><td>1</td><td>华昌达</td><td class="code">300278</td><td style="color:#e94545;font-weight:600">+20.06%</td><td>4.13</td><td></td></tr>
+<tr><td>2</td><td>华阳智能</td><td class="code">301502</td><td style="color:#e94545;font-weight:600">+20.01%</td><td>62.92</td><td></td></tr>
+<tr><td>3</td><td>尚水智能</td><td class="code">301513</td><td style="color:#e94545;font-weight:600">+20.00%</td><td>58.68</td><td></td></tr>
+<tr><td>4</td><td>精测电子</td><td class="code">300567</td><td style="color:#e94545;font-weight:600">+15.18%</td><td>133.49</td><td></td></tr>
+<tr><td>5</td><td>纳百川</td><td class="code">301667</td><td style="color:#e94545;font-weight:600">+15.01%</td><td>42.90</td><td></td></tr>
+<tr><td>6</td><td>宏工科技</td><td class="code">301662</td><td style="color:#e94545;font-weight:600">+14.77%</td><td>58.60</td><td></td></tr>
+<tr><td>7</td><td>厦钨新能</td><td class="code">688778</td><td style="color:#e94545;font-weight:600">+14.24%</td><td>39.23</td><td></td></tr>
+<tr><td>8</td><td>猎奇智能</td><td class="code">301661</td><td style="color:#e94545;font-weight:600">+13.59%</td><td>499.00</td><td></td></tr>
+<tr><td>9</td><td>明冠新材</td><td class="code">688560</td><td style="color:#e94545;font-weight:600">+12.71%</td><td>11.79</td><td></td></tr>
+<tr><td>10</td><td>精锻科技</td><td class="code">300258</td><td style="color:#e94545;font-weight:600">+12.65%</td><td>11.49</td><td></td></tr>
+<tr><td>11</td><td>台基股份</td><td class="code">300046</td><td style="color:#e94545;font-weight:600">+10.84%</td><td>24.33</td><td></td></tr>
+<tr><td>12</td><td>隆盛科技</td><td class="code">300680</td><td style="color:#e94545;font-weight:600">+10.60%</td><td>19.72</td><td></td></tr>
+<tr><td>13</td><td>朗信电气</td><td class="code">920220</td><td style="color:#e94545;font-weight:600">+10.51%</td><td>52.28</td><td></td></tr>
+<tr><td>14</td><td>五洲医疗</td><td class="code">301234</td><td style="color:#e94545;font-weight:600">+10.33%</td><td>114.72</td><td></td></tr>
+<tr><td>15</td><td>新美星</td><td class="code">300509</td><td style="color:#e94545;font-weight:600">+10.28%</td><td>7.94</td><td></td></tr>
+<tr><td>16</td><td>华研精机</td><td class="code">301138</td><td style="color:#e94545;font-weight:600">+10.27%</td><td>25.99</td><td></td></tr>
+<tr><td>17</td><td>汉马科技</td><td class="code">600375</td><td style="color:#e94545;font-weight:600">+10.11%</td><td>3.16</td><td></td></tr>
+<tr><td>18</td><td>捷众科技</td><td class="code">920690</td><td style="color:#e94545;font-weight:600">+10.05%</td><td>21.58</td><td></td></tr>
+<tr><td>19</td><td>广宇集团</td><td class="code">002133</td><td style="color:#e94545;font-weight:600">+10.04%</td><td>2.52</td><td></td></tr>
+<tr><td>20</td><td>诚邦股份</td><td class="code">603316</td><td style="color:#e94545;font-weight:600">+10.04%</td><td>12.82</td><td></td></tr></tbody>
+    </table>
+    <div class="analysis"><p><strong>重点个股解析：</strong>涨幅榜前排挺有意思。华昌达20.06%、华阳智能20.01%、尚水智能20.0%，精测电子15.18%、纳百川15.01%、宏工科技14.77%，清一色20cm和15cm。猎奇智能股价499元还涨13.59%，明冠新材、精锻科技、台基股份、隆盛科技也都在10%以上。这些小盘、次新、超跌反弹的票居多，说明是游资和短线资金在点火，不是机构大票行情，追高得掂量。</p></div>
+  </section>
+
+  <section class="card"><p style="font-size:14px;color:#e94545;font-weight:600;margin:0 0 10px 0;padding-left:10px;border-left:3px solid #e94545">涨停56跌停55，这情绪到底算哪一档？</p><h2>市场情绪温度计</h2><p class="summary">情绪定级：<strong style="color:#b9770b;font-size:16px">修复</strong></p><p class="summary">涨停56只，跌停55只，上涨2146家，下跌3260家。</p><div class="analysis"><p>今天情绪卡在修复和退潮中间，涨停跌停几乎对半，说明多空都没占绝对上风。跟前面比不算升温，更像分歧加大后的震荡。明天大概率还是这种拧巴状态，除非涨停家数能明显压过跌停，否则别太乐观。</p></div></section>
+
+  <section class="card"><p style="font-size:14px;color:#e94545;font-weight:600;margin:0 0 10px 0;padding-left:10px;border-left:3px solid #e94545">回购增持分红一堆，可也有重组被否的。</p><h2>公告速评</h2><p class="summary">只基于公告原文说话，不猜小作文。</p><div style="border-top:1px solid #e8e8ec;padding:12px 0;"><p style="margin:0 0 4px 0;font-weight:600;color:#1a1a1a">海南矿业(601969)</p><p style="margin:0 0 3px 0;font-size:14px;color:#1a1a1a">公告：发行股份及支付现金购买资产并募集配套资金事项未获上交所并购重组审核委员会审核通过。</p><p style="margin:0;font-size:13px;color:#555555;line-height:1.7">点评：重组被否是实打实的利空落地，短期预期要重新定价，公告本身没给后续安排。</p></div>
+<div style="border-top:1px solid #e8e8ec;padding:12px 0;"><p style="margin:0 0 4px 0;font-weight:600;color:#1a1a1a">平煤股份(601666)</p><p style="margin:0 0 3px 0;font-size:14px;color:#1a1a1a">公告：控股股东披露增持计划。</p><p style="margin:0;font-size:13px;color:#555555;line-height:1.7">点评：控股股东真金白银增持，属于偏正面的信号，但计划不等于已完成，后面要看执行。</p></div>
+<div style="border-top:1px solid #e8e8ec;padding:12px 0;"><p style="margin:0 0 4px 0;font-weight:600;color:#1a1a1a">金岭矿业(000655)</p><p style="margin:0 0 3px 0;font-size:14px;color:#1a1a1a">公告：披露2026年特别分红预案。</p><p style="margin:0;font-size:13px;color:#555555;line-height:1.7">点评：特别分红对股东是直接回报，说明公司现金流有底气，但分红方案还需走程序。</p></div></section>
+
+  <section class="card" style="background:rgba(245,166,35,0.05);border-left:4px solid #b9770b;"><p style="font-size:14px;color:#e94545;font-weight:600;margin:0 0 10px 0;padding-left:10px;border-left:3px solid #e94545">大家都在看涨停，我盯着一个被忽略的数。</p><h2>反共识一刻</h2><div class="analysis"><p>大家都在盯56个涨停，我更在意跌停也有55只。涨停跌停几乎一比一，这在指数只跌0.14%的日子里挺少见。说明不是普涨行情，是资金在少数方向里硬挤，多数票在阴跌。这种结构下追涨停的风险，比看指数感觉的要大。</p></div></section>
+
+  <section class="card">
+    <p style="font-size:14px;color:#e94545;font-weight:600;margin:0 0 10px 0;padding-left:10px;border-left:3px solid #e94545">今天这几条消息，可能比指数更值得看。</p>
+    <h2>核心催化剂与新闻导读</h2>
+    <ul style="padding-left:20px;color:#555555;font-size:14px;line-height:1.8;"><li>电机板块涨3.42%领跑，华阳智能20.01%涨停，设备端人气被点燃。</li>
+<li>燃气板块涨2.59%，德龙汇能10.02%涨停，周期方向有资金回流。</li>
+<li>自动化设备涨2.11%，华昌达20.06%封板，机器人产业链情绪偏暖。</li>
+<li>半导体涨1.74%，台基股份10.84%，中芯国际概念、大基金持股同步走强。</li>
+<li>旅游酒店跌3.21%、保险跌2.76%、白酒跌2.3%，消费金融集体调整。</li>
+<li>回购增持分红公告扎堆，晶澳科技、复旦微电、平煤股份、金岭矿业等均有动作。</li></ul>
+  </section>
+
+  <section class="card">
+    <p style="font-size:14px;color:#e94545;font-weight:600;margin:0 0 10px 0;padding-left:10px;border-left:3px solid #e94545">明天怎么走？我说点可能不中听的实话。</p>
+    <h2>后市研判与策略建议</h2>
+    <div class="analysis"><p>说点大实话。今天指数没跌多少，但3260家下跌，这种盘最磨人，看着不难看，做起来难受。资金在往电机、燃气、自动化设备、半导体这些方向挤，消费和金融在失血，短期风格大概率还是偏设备偏周期。但涨停56跌停55，说明分歧不小，追高容易吃面。我的看法是别被指数骗了，先看自己手里的票在不在资金主线上，不在的话别硬扛。量能1.36万亿还在，说明市场没死，只是钱挑地方。风险提示：以上只是复盘闲聊，不构成投资建议，市场有风险，决策自己拿主意。</p></div>
+    <div class="risk" style="margin-top:16px;">⚠️ 风险提示：以上分析基于公开数据整理，不构成投资建议。市场有风险，投资需谨慎。</div>
+  </section>
+
+  <section class="card" style="background:rgba(233,69,69,0.05);border-left:4px solid #e94545"><p class="analysis" style="font-size:14px;line-height:1.8">今天你是被3260家下跌砸到了，还是踩中了电机燃气那波？评论区说说你的持仓方向，我看看大家今天到底赚没赚。</p></section>
+
+  <footer>
+    数据来源：公开市场数据 | 报告生成于 2026-12-15 15:30（收盘）<br/>
+    <a href="https://gxj1991.github.io/RISE/" style="color:#e94545;text-decoration:none;">查看历史报告</a>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var RED = "#e94545";
+  var GREEN = "#07a35a";
+  function color(v){ return v >= 0 ? RED : GREEN; }
+
+  var indexData = [{"name": "上证指数", "value": -0.14}, {"name": "科创50", "value": 0.8}, {"name": "深证成指", "value": 0.21}, {"name": "创业板指", "value": 0.28}];
+  echarts.init(document.getElementById("chartIndex")).setOption({
+    tooltip: { trigger: "axis", formatter: function(p){ var d=p[0]; return d.name + "：" + (d.value>=0?"+":"") + d.value.toFixed(2) + "%"; } },
+    grid: { left: "3%", right: "4%", bottom: "3%", containLabel: true },
+    xAxis: { type: "category", data: indexData.map(function(i){ return i.name; }), axisLabel: { color: "#555555" } },
+    yAxis: { type: "value", axisLabel: { formatter: "{value}%", color: "#555555" }, splitLine: { lineStyle: { color: "#e8e8ec" } } },
+    series: [{ type: "bar", data: indexData.map(function(i){ return { value: i.value, itemStyle: { color: color(i.value) } }; }), barWidth: "45%",
+      label: { show: true, position: "top", formatter: function(p){ return (p.value>=0?"+":"") + p.value.toFixed(2) + "%"; }, color: "#1a1a1a" } }]
+  });
+
+  var sectorData = [{"name": "电机", "value": 3.42}, {"name": "燃气", "value": 2.59}, {"name": "自动化设备", "value": 2.11}, {"name": "电池", "value": 1.75}, {"name": "半导体", "value": 1.74}, {"name": "汽车整车", "value": 1.32}];
+  echarts.init(document.getElementById("chartSector")).setOption({
+    tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, formatter: function(p){ var d=p[0]; return d.name + "：" + d.value.toFixed(2) + "%"; } },
+    grid: { left: "3%", right: "8%", bottom: "3%", containLabel: true },
+    xAxis: { type: "value", axisLabel: { formatter: "{value}%", color: "#555555" }, splitLine: { lineStyle: { color: "#e8e8ec" } } },
+    yAxis: { type: "category", data: sectorData.map(function(s){ return s.name; }).reverse(), axisLabel: { color: "#555555" } },
+    series: [{ type: "bar", data: sectorData.map(function(s){ return { value: s.value, itemStyle: { color: color(s.value) } }; }).reverse(), barWidth: "55%",
+      label: { show: true, position: "right", formatter: function(p){ return "+" + p.value.toFixed(2) + "%"; }, color: "#1a1a1a" } }]
+  });
+
+  var conceptData = [{"name": "注册制次新股", "value": 1.62}, {"name": "中芯国际概念", "value": 1.58}, {"name": "国家大基金持股", "value": 1.56}, {"name": "减速器", "value": 1.44}, {"name": "举牌", "value": 1.31}, {"name": "光刻机", "value": 1.28}];
+  echarts.init(document.getElementById("chartStocks")).setOption({
+    tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, formatter: function(p){ var d=p[0]; return d.name + "：" + d.value.toFixed(2) + "%"; } },
+    grid: { left: "3%", right: "8%", bottom: "3%", containLabel: true },
+    xAxis: { type: "value", axisLabel: { formatter: "{value}%", color: "#555555" }, splitLine: { lineStyle: { color: "#e8e8ec" } } },
+    yAxis: { type: "category", data: conceptData.map(function(c){ return c.name; }).reverse(), axisLabel: { color: "#555555" } },
+    series: [{ type: "bar", data: conceptData.map(function(c){ return { value: c.value, itemStyle: { color: color(c.value) } }; }).reverse(), barWidth: "55%",
+      label: { show: true, position: "right", formatter: function(p){ return "+" + p.value.toFixed(2) + "%"; }, color: "#1a1a1a" } }]
+  });
+})();
+</script>
+</body>
+</html>
