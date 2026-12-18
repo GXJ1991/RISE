@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>指数红了，账户绿了，这行情你还好吗？｜12.18复盘</title>
+<meta property="og:title" content="指数红了，账户绿了，这行情你还好吗？｜12.18复盘" />
+<meta property="og:description" content="沪指微涨0.1%，创业板却跌了1.19%，两市超3700家下跌。海南自贸区概念一枝独秀涨4.77%，涨停57家但跌停也有25家。成交额13559亿，钱没少花，但都去了哪儿？" />
+<meta property="og:image" content="https://gxj1991.github.io/RISE/images/chart-index.png" />
+<meta property="og:url" content="https://gxj1991.github.io/RISE/" />
+<meta property="og:type" content="article" />
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 0; background: #fafbfc; color: #1a1a1a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; line-height: 1.6; }
+  .container { max-width: 900px; margin: 0 auto; padding: 24px 16px; }
+  header { text-align: center; padding: 24px 0; border-bottom: 2px solid #e8e8ec; margin-bottom: 24px; }
+  header h1 { margin: 0; font-size: 26px; letter-spacing: -0.5px; }
+  header .date { color: #888888; font-size: 14px; margin-top: 6px; }
+  .datatime { display:inline-block; margin-top:8px; padding:2px 10px; border-radius:4px; background:rgba(7,163,90,0.1); color:#07a35a; font-size:12px; }
+  .card { background: #ffffff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); padding: 20px; margin-bottom: 20px; }
+  h2 { font-size: 18px; margin: 0 0 14px 0; padding-bottom: 8px; border-bottom: 2px solid #e94545; display: inline-block; }
+  .tldr ul { margin: 0; padding-left: 20px; }
+  .tldr li { margin-bottom: 8px; color: #555555; }
+  .summary { color: #555555; font-size: 14px; margin-bottom: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 14px; }
+  th, td { padding: 10px 8px; border-bottom: 1px solid #e8e8ec; text-align: left; }
+  th { color: #888888; font-weight: 600; font-size: 12px; background: #fafbfc; }
+  .code { font-family: "SFMono-Regular", Consolas, monospace; color: #888888; font-size: 12px; }
+  .tag { display:inline-block; padding:2px 8px; border-radius:10px; font-size:12px; font-weight:600; white-space:nowrap; }
+  .tag-1 { background:rgba(233,69,69,0.12); color:#e94545; }
+  .tag-2 { background:rgba(245,166,35,0.16); color:#b9770b; }
+  .tag-3 { background:rgba(7,163,90,0.12); color:#07a35a; }
+  .chart { width: 100%; height: 360px; margin: 16px 0; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+  .analysis { color: #555555; font-size: 14px; line-height: 1.8; }
+  .analysis p { margin: 0 0 10px 0; }
+  .risk { background: rgba(233,69,69,0.06); border-left: 4px solid #e94545; padding: 12px 16px; border-radius: 0 8px 8px 0; color: #555555; font-size: 14px; }
+  footer { text-align: center; color: #888888; font-size: 12px; padding: 24px 0; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>A股每日复盘</h1>
+    <div class="date">2026年12月18日 星期五</div>
+    <div class="datatime">收盘数据（2026-12-18 15:30 收盘）</div>
+  </header>
+
+  <section class="card"><p class="analysis" style="font-size:14px;line-height:1.8">今天这盘面看得我有点懵。上证明明红着，我账户却绿得发亮。打开一看，好家伙，3700多家下跌，这哪是炒股，这是渡劫。海南板块倒是蹦得欢，可咱们散户手里有几个海南票？说实话，这种指数和个股劈叉的行情，最磨人。</p></section>
+
+  <section class="card tldr">
+    <h2>核心结论</h2>
+    <ul><li>指数分化严重，上证微涨0.1%，创业板跌1.19%，别被沪指骗了。</li>
+<li>涨跌家数1631对3725，近七成个股下跌，赚钱效应其实很差。</li>
+<li>涨停57家，跌停25家，跌停数不算少，情绪处于退潮后的修复期。</li>
+<li>海南自贸区概念涨4.77%一枝独秀，旅游、航运等出行链集体反弹。</li>
+<li>自动化设备、元件、房地产领跌，科技和地产继续被资金抛弃。</li></ul>
+  </section>
+
+  <section class="card">
+    <p style="font-size:14px;color:#e94545;font-weight:600;margin:0 0 10px 0;padding-left:10px;border-left:3px solid #e94545">指数红盘，个股普跌，这行情到底谁在赚钱？</p>
+    <h2>大盘概况</h2>
+    <p class="summary">上涨1631家，下跌3725家，平盘226家。近七成个股收绿，涨停57家，跌停25家。指数红盘全靠权重撑着，散户体感普遍偏差。 两市成交13559.85亿，量能不算小。但钱明显往海南、出行链这些方向集中，科技和地产被抽血。放量下跌的板块，说明分歧在加大。</p>
+    <table>
+      <thead><tr><th>指数</th><th>点位</th><th>涨跌幅</th><th>成交额（亿元）</th></tr></thead>
+      <tbody><tr><td>上证指数</td><td>3,619.74</td><td style="color:#e94545;font-weight:600">+0.10%</td><td>6,204.27</td></tr>
+<tr><td>科创50</td><td>1,343.90</td><td style="color:#e94545;font-weight:600">+0.28%</td><td>852.98</td></tr>
+<tr><td>深证成指</td><td>10,722.55</td><td style="color:#07a35a;font-weight:600">-0.84%</td><td>7,262.16</td></tr>
+<tr><td>创业板指</td><td>2,338.39</td><td style="color:#07a35a;font-weight:600">-1.19%</td><td>3,328.71</td></tr></tbody>
+    </table>
+    <div id="chartIndex" class="chart"></div>
+  </section>
+
+  <section class="card">
+    <p style="font-size:14px;color:#e94545;font-weight:600;margin:0 0 10px 0;padding-left:10px;border-left:3px solid #e94545">海南板块突然暴动，是炒地图还是真有料？</p>
+    <h2>板块资金异动分析</h2>
+    <div class="two-col">
+      <div>
+        <h3 style="font-size:15px;margin:0 0 10px 0;color:#1a1a1a">行业板块涨幅 TOP6</h3>
+        <table>
+          <thead><tr><th>#</th><th>板块</th><th>涨跌幅</th><th>领涨股</th><th>涨幅</th></tr></thead>
+          <tbody><tr><td>1</td><td>旅游及酒店</td><td style="color:#e94545;font-weight:600">+1.81%</td><td>凯撒旅业 (000796)</td><td style="color:#e94545;font-weight:600">+10.10%</td></tr>
+<tr><td>2</td><td>机场航运</td><td style="color:#e94545;font-weight:600">+1.22%</td><td>海南机场 (600515)</td><td style="color:#e94545;font-weight:600">+3.88%</td></tr>
+<tr><td>3</td><td>公路铁路运输</td><td style="color:#e94545;font-weight:600">+1.17%</td><td>海汽集团 (603069)</td><td style="color:#e94545;font-weight:600">+9.99%</td></tr>
+<tr><td>4</td><td>港口航运</td><td style="color:#e94545;font-weight:600">+1.12%</td><td>海峡股份 (002320)</td><td style="color:#e94545;font-weight:600">+10.06%</td></tr>
+<tr><td>5</td><td>燃气</td><td style="color:#e94545;font-weight:600">+1.09%</td><td>贵州燃气 (600903)</td><td style="color:#e94545;font-weight:600">+5.96%</td></tr>
+<tr><td>6</td><td>电力</td><td style="color:#e94545;font-weight:600">+1.02%</td><td>梅雁吉祥 (600868)</td><td style="color:#e94545;font-weight:600">+10.17%</td></tr></tbody>
+        </table>
+      </div>
+      <div>
+        <h3 style="font-size:15px;margin:0 0 10px 0;color:#1a1a1a">行业板块跌幅 TOP6</h3>
+        <table>
+          <thead><tr><th>#</th><th>板块</th><th>涨跌幅</th><th>领跌股</th><th>跌幅</th></tr></thead>
+          <tbody><tr><td>1</td><td>自动化设备</td><td style="color:#07a35a;font-weight:600">-2.36%</td><td>高凯技术 (688835)</td><td style="color:#e94545;font-weight:600">+3.45%</td></tr>
+<tr><td>2</td><td>元件</td><td style="color:#07a35a;font-weight:600">-2.35%</td><td>依顿电子 (603328)</td><td style="color:#e94545;font-weight:600">+0.49%</td></tr>
+<tr><td>3</td><td>黑色家电</td><td style="color:#07a35a;font-weight:600">-2.26%</td><td>高斯贝尔 (002848)</td><td style="color:#e94545;font-weight:600">+0.51%</td></tr>
+<tr><td>4</td><td>电机</td><td style="color:#07a35a;font-weight:600">-2.13%</td><td>华阳智能 (301502)</td><td style="color:#e94545;font-weight:600">+2.81%</td></tr>
+<tr><td>5</td><td>房地产</td><td style="color:#07a35a;font-weight:600">-1.79%</td><td>粤宏远A</td><td style="color:#e94545;font-weight:600">+9.98%</td></tr>
+<tr><td>6</td><td>电子化学品</td><td style="color:#07a35a;font-weight:600">-1.73%</td><td>西陇科学 (002584)</td><td style="color:#e94545;font-weight:600">+2.38%</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    <div id="chartSector" class="chart"></div>
+    <h3 style="font-size:15px;margin:20px 0 10px 0;color:#1a1a1a">概念板块涨幅 TOP6</h3>
+    <table>
+      <thead><tr><th>#</th><th>概念</th><th>涨跌幅</th><th>领涨股</th><th>涨幅</th></tr></thead>
+      <tbody><tr><td>1</td><td>海南自贸区</td><td style="color:#e94545;font-weight:600">+4.77%</td><td>康芝药业 (300086)</td><td style="color:#e94545;font-weight:600">+20.09%</td></tr>
+<tr><td>2</td><td>自由贸易港</td><td style="color:#e94545;font-weight:600">+2.51%</td><td>百迈科 (920268)</td><td style="color:#e94545;font-weight:600">+11.53%</td></tr>
+<tr><td>3</td><td>赛马概念</td><td style="color:#e94545;font-weight:600">+1.84%</td><td>*ST正平 (603843)</td><td style="color:#e94545;font-weight:600">+10.00%</td></tr>
+<tr><td>4</td><td>免税店</td><td style="color:#e94545;font-weight:600">+1.74%</td><td>凯撒旅业 (000796)</td><td style="color:#e94545;font-weight:600">+10.10%</td></tr>
+<tr><td>5</td><td>网约车</td><td style="color:#e94545;font-weight:600">+1.17%</td><td>龙洲股份 (002682)</td><td style="color:#e94545;font-weight:600">+10.08%</td></tr>
+<tr><td>6</td><td>可燃冰</td><td style="color:#e94545;font-weight:600">+1.13%</td><td>海默科技 (300084)</td><td style="color:#e94545;font-weight:600">+5.14%</td></tr></tbody>
+    </table>
+    <div id="chartStocks" class="chart"></div>
+    <p class="summary">资金今天玩的是高低切换。海南自贸区概念涨4.77%领跑，旅游酒店、机场航运、港口航运、公路铁路这些出行链集体反弹，免税店概念也涨1.74%。另一边，自动化设备跌2.36%，元件跌2.35%，黑色家电跌2.26%，电机跌2.13%，房地产跌1.79%。钱从科技制造和地产里出来，往低位消费和区域概念里钻。这种轮动速度很快，追高容易挨打。</p>
+  </section>
+
+  <section class="card">
+    <p style="font-size:14px;color:#e94545;font-weight:600;margin:0 0 10px 0;padding-left:10px;border-left:3px solid #e94545">涨停榜前排全是小票和ST，这正常吗？</p>
+    <h2>热门个股分析</h2>
+    <h3 style="font-size:15px;margin:0 0 10px 0;color:#1a1a1a">涨幅 TOP20</h3>
+    <table>
+      <thead><tr><th>#</th><th>名称</th><th>代码</th><th>涨跌幅</th><th>最新价</th><th>所属方向</th></tr></thead>
+      <tbody><tr><td>1</td><td>N泓毅</td><td class="code">920097</td><td style="color:#e94545;font-weight:600">+22.24%</td><td>16.49</td><td></td></tr>
+<tr><td>2</td><td>思创智联</td><td class="code">300078</td><td style="color:#e94545;font-weight:600">+20.18%</td><td>2.74</td><td></td></tr>
+<tr><td>3</td><td>康芝药业</td><td class="code">300086</td><td style="color:#e94545;font-weight:600">+20.09%</td><td>5.50</td><td></td></tr>
+<tr><td>4</td><td>中创环保</td><td class="code">300056</td><td style="color:#e94545;font-weight:600">+20.03%</td><td>9.29</td><td></td></tr>
+<tr><td>5</td><td>新迅达</td><td class="code">300518</td><td style="color:#e94545;font-weight:600">+19.99%</td><td>18.79</td><td></td></tr>
+<tr><td>6</td><td>*ST仕净</td><td class="code">301030</td><td style="color:#e94545;font-weight:600">+19.84%</td><td>2.96</td><td></td></tr>
+<tr><td>7</td><td>科创信息</td><td class="code">300730</td><td style="color:#e94545;font-weight:600">+13.21%</td><td>10.54</td><td></td></tr>
+<tr><td>8</td><td>百迈科</td><td class="code">920268</td><td style="color:#e94545;font-weight:600">+11.53%</td><td>23.12</td><td></td></tr>
+<tr><td>9</td><td>世纪鼎利</td><td class="code">300050</td><td style="color:#e94545;font-weight:600">+10.64%</td><td>6.03</td><td></td></tr>
+<tr><td>10</td><td>*ST宝馨</td><td class="code">002514</td><td style="color:#e94545;font-weight:600">+10.24%</td><td>1.83</td><td></td></tr>
+<tr><td>11</td><td>*ST美丽</td><td class="code">000010</td><td style="color:#e94545;font-weight:600">+10.19%</td><td>1.19</td><td></td></tr>
+<tr><td>12</td><td>梅雁吉祥</td><td class="code">600868</td><td style="color:#e94545;font-weight:600">+10.17%</td><td>2.60</td><td></td></tr>
+<tr><td>13</td><td>凯撒旅业</td><td class="code">000796</td><td style="color:#e94545;font-weight:600">+10.10%</td><td>3.38</td><td></td></tr>
+<tr><td>14</td><td>中广核技</td><td class="code">000881</td><td style="color:#e94545;font-weight:600">+10.08%</td><td>6.88</td><td></td></tr>
+<tr><td>15</td><td>龙洲股份</td><td class="code">002682</td><td style="color:#e94545;font-weight:600">+10.08%</td><td>4.15</td><td></td></tr>
+<tr><td>16</td><td>巨轮智能</td><td class="code">002031</td><td style="color:#e94545;font-weight:600">+10.08%</td><td>5.57</td><td></td></tr>
+<tr><td>17</td><td>双成药业</td><td class="code">002693</td><td style="color:#e94545;font-weight:600">+10.07%</td><td>8.09</td><td></td></tr>
+<tr><td>18</td><td>ST华扬</td><td class="code">603825</td><td style="color:#e94545;font-weight:600">+10.07%</td><td>6.45</td><td></td></tr>
+<tr><td>19</td><td>大连热电</td><td class="code">600719</td><td style="color:#e94545;font-weight:600">+10.07%</td><td>8.20</td><td></td></tr>
+<tr><td>20</td><td>捷顺科技</td><td class="code">002609</td><td style="color:#e94545;font-weight:600">+10.07%</td><td>8.20</td><td></td></tr></tbody>
+    </table>
+    <div class="analysis"><p><strong>重点个股解析：</strong>涨幅榜前排清一色小票和ST。N泓毅是新股涨22.24%，思创智联、康芝药业、中创环保、新迅达都是20cm涨停，*ST仕净、*ST宝馨、*ST美丽这些ST票也在涨停榜上。梅雁吉祥这种低价电力股也封板。说白了，今天活跃资金在炒低价、超跌和题材，不是业绩驱动。这种结构说明市场风险偏好不高，资金只敢在边缘品种里博弹性。</p></div>
+  </section>
+
+  <section class="card"><p style="font-size:14px;color:#e94545;font-weight:600;margin:0 0 10px 0;padding-left:10px;border-left:3px solid #e94545">涨停57跌停25，情绪到底算好还是坏？</p><h2>市场情绪温度计</h2><p class="summary">情绪定级：<strong style="color:#07a35a;font-size:16px">退潮</strong></p><p class="summary">涨停57只，跌停25只，上涨1631家，下跌3725家。</p><div class="analysis"><p>情绪处在退潮后的弱修复阶段。涨停数不算少，但跌停25家说明亏钱效应还在，涨跌家数比接近1比2.3，体感偏冷。和前几天比没有明显升温，明天大概率还是结构性行情，别指望普涨。</p></div></section>
+
+  <section class="card"><p style="font-size:14px;color:#e94545;font-weight:600;margin:0 0 10px 0;padding-left:10px;border-left:3px solid #e94545">盘后一堆回购增持公告，谁在真金白银护盘？</p><h2>公告速评</h2><p class="summary">只基于公告原文说话，不猜小作文。</p><div style="border-top:1px solid #e8e8ec;padding:12px 0;"><p style="margin:0 0 4px 0;font-weight:600;color:#1a1a1a">华峰化学(002064)</p><p style="margin:0 0 3px 0;font-size:14px;color:#1a1a1a">公告：重大资产重组注册获同意批复。</p><p style="margin:0;font-size:13px;color:#555555;line-height:1.7">点评：重组走到注册批复这一步，流程上算实质性进展，后续看资产注入落地节奏。</p></div>
+<div style="border-top:1px solid #e8e8ec;padding:12px 0;"><p style="margin:0 0 4px 0;font-weight:600;color:#1a1a1a">雅创电子(301099)</p><p style="margin:0 0 3px 0;font-size:14px;color:#1a1a1a">公告：发行股份及支付现金购买资产并募集配套资金事项获深交所并购重组审核委员会审核通过。</p><p style="margin:0;font-size:13px;color:#555555;line-height:1.7">点评：并购重组过会，方案推进了一大步，但后续还有注册等环节，不确定性没完全消除。</p></div>
+<div style="border-top:1px solid #e8e8ec;padding:12px 0;"><p style="margin:0 0 4px 0;font-weight:600;color:#1a1a1a">同方股份(600100)</p><p style="margin:0 0 3px 0;font-size:14px;color:#1a1a1a">公告：公告以集中竞价交易方式回购股份方案。</p><p style="margin:0;font-size:13px;color:#555555;line-height:1.7">点评：回购方案公告，具体金额和价格区间要看方案细节，回购不等于股价马上有反应。</p></div></section>
+
+  <section class="card" style="background:rgba(245,166,35,0.05);border-left:4px solid #b9770b;"><p style="font-size:14px;color:#e94545;font-weight:600;margin:0 0 10px 0;padding-left:10px;border-left:3px solid #e94545">大家都盯着海南，但有个数据更值得琢磨。</p><h2>反共识一刻</h2><div class="analysis"><p>大家都在追海南自贸区，涨4.77%确实扎眼。但有个数据更反直觉：今天涨停57家里，ST和低价小票占了相当比例，而跌停有25家。这说明活跃资金不是在进攻，是在防守性博傻。真正的大资金没进场，只是在边缘品种里找存在感。海南板块的成交额能不能持续，比涨幅本身更值得盯。</p></div></section>
+
+  <section class="card">
+    <p style="font-size:14px;color:#e94545;font-weight:600;margin:0 0 10px 0;padding-left:10px;border-left:3px solid #e94545">今天这几个消息，可能影响明天开盘。</p>
+    <h2>核心催化剂与新闻导读</h2>
+    <ul style="padding-left:20px;color:#555555;font-size:14px;line-height:1.8;"><li>海南自贸区概念涨4.77%领跑，康芝药业20cm涨停，区域题材热度骤升。</li>
+<li>旅游酒店、机场航运、港口航运集体反弹，出行链低位修复迹象明显。</li>
+<li>华峰化学重大资产重组注册获批复，并购重组线再添案例。</li>
+<li>雅创电子并购重组过会，发行股份购买资产获审核通过。</li>
+<li>同方股份、物产中大、维通利等多家公司公告回购方案，护盘动作增多。</li>
+<li>自动化设备、元件、房地产继续领跌，科技和地产资金流出未止。</li></ul>
+  </section>
+
+  <section class="card">
+    <p style="font-size:14px;color:#e94545;font-weight:600;margin:0 0 10px 0;padding-left:10px;border-left:3px solid #e94545">指数和个股背离，接下来该怎么看？</p>
+    <h2>后市研判与策略建议</h2>
+    <div class="analysis"><p>说实话，今天这种指数红、个股绿的行情，最怕的就是看指数做个股。沪指靠权重撑着，创业板跌1.19%，说明成长股还在被抽血。海南和出行链的反弹有低位修复的逻辑，但持续性存疑，追高要谨慎。成交额13559亿不算缩量，但钱都往少数方向挤，说明市场还是存量博弈。接下来重点看两点：一是跌停数能不能降下来，二是科技板块什么时候止跌。如果跌停继续维持在20家以上，情绪就还没真正稳住。风险提示：以上只是盘面观察，不构成任何投资建议，市场有风险，操作需谨慎。</p></div>
+    <div class="risk" style="margin-top:16px;">⚠️ 风险提示：以上分析基于公开数据整理，不构成投资建议。市场有风险，投资需谨慎。</div>
+  </section>
+
+  <section class="card" style="background:rgba(233,69,69,0.05);border-left:4px solid #e94545"><p class="analysis" style="font-size:14px;line-height:1.8">今天你的账户是红是绿？手里有没有海南或者出行链的票？评论区聊聊，看看咱们散户今天到底谁在赚钱。</p></section>
+
+  <footer>
+    数据来源：公开市场数据 | 报告生成于 2026-12-18 15:30（收盘）<br/>
+    <a href="https://gxj1991.github.io/RISE/" style="color:#e94545;text-decoration:none;">查看历史报告</a>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var RED = "#e94545";
+  var GREEN = "#07a35a";
+  function color(v){ return v >= 0 ? RED : GREEN; }
+
+  var indexData = [{"name": "上证指数", "value": 0.1}, {"name": "科创50", "value": 0.28}, {"name": "深证成指", "value": -0.84}, {"name": "创业板指", "value": -1.19}];
+  echarts.init(document.getElementById("chartIndex")).setOption({
+    tooltip: { trigger: "axis", formatter: function(p){ var d=p[0]; return d.name + "：" + (d.value>=0?"+":"") + d.value.toFixed(2) + "%"; } },
+    grid: { left: "3%", right: "4%", bottom: "3%", containLabel: true },
+    xAxis: { type: "category", data: indexData.map(function(i){ return i.name; }), axisLabel: { color: "#555555" } },
+    yAxis: { type: "value", axisLabel: { formatter: "{value}%", color: "#555555" }, splitLine: { lineStyle: { color: "#e8e8ec" } } },
+    series: [{ type: "bar", data: indexData.map(function(i){ return { value: i.value, itemStyle: { color: color(i.value) } }; }), barWidth: "45%",
+      label: { show: true, position: "top", formatter: function(p){ return (p.value>=0?"+":"") + p.value.toFixed(2) + "%"; }, color: "#1a1a1a" } }]
+  });
+
+  var sectorData = [{"name": "旅游及酒店", "value": 1.81}, {"name": "机场航运", "value": 1.22}, {"name": "公路铁路运输", "value": 1.17}, {"name": "港口航运", "value": 1.12}, {"name": "燃气", "value": 1.09}, {"name": "电力", "value": 1.02}];
+  echarts.init(document.getElementById("chartSector")).setOption({
+    tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, formatter: function(p){ var d=p[0]; return d.name + "：" + d.value.toFixed(2) + "%"; } },
+    grid: { left: "3%", right: "8%", bottom: "3%", containLabel: true },
+    xAxis: { type: "value", axisLabel: { formatter: "{value}%", color: "#555555" }, splitLine: { lineStyle: { color: "#e8e8ec" } } },
+    yAxis: { type: "category", data: sectorData.map(function(s){ return s.name; }).reverse(), axisLabel: { color: "#555555" } },
+    series: [{ type: "bar", data: sectorData.map(function(s){ return { value: s.value, itemStyle: { color: color(s.value) } }; }).reverse(), barWidth: "55%",
+      label: { show: true, position: "right", formatter: function(p){ return "+" + p.value.toFixed(2) + "%"; }, color: "#1a1a1a" } }]
+  });
+
+  var conceptData = [{"name": "海南自贸区", "value": 4.77}, {"name": "自由贸易港", "value": 2.51}, {"name": "赛马概念", "value": 1.84}, {"name": "免税店", "value": 1.74}, {"name": "网约车", "value": 1.17}, {"name": "可燃冰", "value": 1.13}];
+  echarts.init(document.getElementById("chartStocks")).setOption({
+    tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, formatter: function(p){ var d=p[0]; return d.name + "：" + d.value.toFixed(2) + "%"; } },
+    grid: { left: "3%", right: "8%", bottom: "3%", containLabel: true },
+    xAxis: { type: "value", axisLabel: { formatter: "{value}%", color: "#555555" }, splitLine: { lineStyle: { color: "#e8e8ec" } } },
+    yAxis: { type: "category", data: conceptData.map(function(c){ return c.name; }).reverse(), axisLabel: { color: "#555555" } },
+    series: [{ type: "bar", data: conceptData.map(function(c){ return { value: c.value, itemStyle: { color: color(c.value) } }; }).reverse(), barWidth: "55%",
+      label: { show: true, position: "right", formatter: function(p){ return "+" + p.value.toFixed(2) + "%"; }, color: "#1a1a1a" } }]
+  });
+})();
+</script>
+</body>
+</html>
